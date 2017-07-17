@@ -1,5 +1,26 @@
 # Welcome to the moddir_autoindex wiki!
 
+## What does it do?
+moddir_autoindex works on base of the apache-module mod_dir to add an own autoindex-mechanism instead of mod_autoindex
+
+## Why mod_autoindex has to be replaced?
+Honestly? mod_autoindex is the most stupid peace of software I've ever seen from a professional software-developer.
+
+Here is why:
+Having these files:
+
+`example1.com`
+`example2.de`
+
+And having these folders:
+
+`domain1.com`
+`domain2.de`
+
+then it's impossible to tell mod_autoindex by configuration that the description for the file-suffixes de and com never shall be shown for the folders but only for the files.
+
+Also if you configure a description for the suffix ps, it is shown for anything that has a dot and a word afterwards with the letters ps, can be "psychology" or anything else.
+
 ## Download
 Currently only direct download or cloning is supported.
 
