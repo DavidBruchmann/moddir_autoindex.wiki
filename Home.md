@@ -5,7 +5,7 @@ moddir_autoindex works on base of the apache-module mod_dir to add an own autoin
 Required are the modules `mod_dir` and `mod_alias`.  
 
 ## Why mod_autoindex has to be replaced?
-Honestly? mod_autoindex is the most stupid peace of software I've ever seen from a professional software-developer.
+Honestly? mod_autoindex is the most stupid peace of software I've ever seen from a professional software-foundation.
 
 Here is why:
 Having these files:
