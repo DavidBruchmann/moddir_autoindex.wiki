@@ -3,6 +3,9 @@
 ## What does it do?
 moddir_autoindex works on base of the apache-module mod_dir to add an own autoindex-mechanism instead of mod_autoindex.  
 Required are the modules `mod_dir` and `mod_alias`.  
+Most verification is done without regular expressions and only rarely done on folders but on files.  
+Included is a function to fetch regularly a list mime-types from the server of the Apache-foundation.  
+Still a lot of things are configurable, so the final output can be adjusted to many different needs.
 
 ## Why mod_autoindex has to be replaced?
 Honestly? mod_autoindex is the most stupid peace of software I've ever seen from a professional software-foundation.
@@ -23,7 +26,8 @@ Also if you configure a description for the suffix ps, it is shown for anything 
 Also the perl-modul as replacement for mod_autoindex seems jumping in the same river, it has a few improvements but if the module-description is sufficient (I never tried it) the basic faults are not fixed. Even perl is the mother of regex ...
 
 ## Download
-Currently only direct download or cloning is supported.
+Currently only direct download or cloning is supported.  
+Consider perhaps also to download or clone this wiki.  
 
 ## Installation
 ### Prerequisites:
