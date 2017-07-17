@@ -1,7 +1,8 @@
 # Welcome to the moddir_autoindex wiki!
 
 ## What does it do?
-moddir_autoindex works on base of the apache-module mod_dir to add an own autoindex-mechanism instead of mod_autoindex
+moddir_autoindex works on base of the apache-module mod_dir to add an own autoindex-mechanism instead of mod_autoindex.  
+Required are the modules `mod_dir` and `mod_alias`.  
 
 ## Why mod_autoindex has to be replaced?
 Honestly? mod_autoindex is the most stupid peace of software I've ever seen from a professional software-developer.
@@ -17,10 +18,8 @@ And having these folders:
 `domain1.com`
 `domain2.de`
 
-then it's impossible to tell mod_autoindex by configuration that the description for the file-suffixes de and com never shall be shown for the folders but only for the files.
-
-Also if you configure a description for the suffix ps, it is shown for anything that has a dot and a word afterwards with the letters ps, can be "psychology" or anything else.
-
+then it's impossible to tell mod_autoindex by configuration that the description for the file-suffixes de and com never shall be shown for the folders but only for the files.  
+Also if you configure a description for the suffix ps, it is shown for anything that has a dot and a word afterwards with the letters ps, can be "psychology" or anything else.  
 Also the perl-modul as replacement for mod_autoindex seems jumping in the same river, it has a few improvements but if the module-description is sufficient (I never tried it) the basic faults are not fixed. Even perl is the mother of regex ...
 
 ## Download
@@ -49,11 +48,37 @@ This is the desired structure:
             Resources
                 ...
 
-The folder ___CGI__/moddir_autoindex/cgi-bin shall be served by cgi.
-The folder ___CGI__/moddir_autoindex/Resources shall be served without cgi by the common webserver.
+The folder `___CGI__/moddir_autoindex/cgi-bin` shall be served by cgi.  
+The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by the common webserver.  
 
-#### Step by step
+#### Step 1, the Apache-Configuration
 1. open the apache-configuration file. If you use xampp it is located in xampp/apache/config/httpd.conf, if you use the common apache-server in linux it's located in /etc/apache2/config/httpd.conf or something like that (might depend on the distribution too).
-2. search for ... 
+2. search for `<IfModule alias_module>` (might be in the file itself or in an included file).
+3. Add the following line in that block:  
+  `Alias /moddir_autoindex/Resources/ "/___CGI___/moddir_autoindex/Resources/"`  
+  Consider to adjust the second part `"/___CGI___/moddir_autoindex/Resources/"` fitting to the path you've chosen.  
+4. Add also the following line in the same block:  
+  `ScriptAlias /moddir_autoindex/cgi-bin/ "/___CGI___/moddir_autoindex/cgi-bin/php/"`  
+  Consider to adjust the second part `"/___CGI___/moddir_autoindex/cgi-bin/php/"` fitting to the path you've chosen.
+5. Search for the line starting with `DirectoryIndex` and add the follwing line to the end:  
+  `/moddir_autoindex/cgi-bin/index.php`  
+  The whole line could look like this then:  
+  DirectoryIndex index.php index.html index.htm /cgi-bin/moddir_autoindex/php/index.php
+6. look if you find a line like this:  
+  `Include conf/extra/httpd-autoindex.conf`
+  If yes comment it out by adding a hash (#) in the beginning.
+7. Open the file `conf/extra/httpd-autoindex.conf` and search for a block like this (important for recognition is `/icons/`, the path before can vary):  
+```
+    Alias /icons "/xampp/apache/icons"
+    <Directory "/xampp/apache/icons">
+        Options Indexes MultiViews
+	    AllowOverride None
+            Require all granted
+    </Directory>
+```
+8. copy the block and add it the the file httpd.conf (the first file you were working on).  
+9. Now you can restart the web-server and browse to a page where you know there is no index-file like `index.html` or `index.php`.  
+10. If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration.
+#### Step 2, the Configuration of the new autoindex
 
 More to be written ...
