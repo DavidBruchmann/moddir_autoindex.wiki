@@ -8,9 +8,10 @@ Included is a function to fetch regularly a list mime-types from the server of t
 Still a lot of things are configurable, so the final output can be adjusted to many different needs.
 
 ## Why mod_autoindex has to be replaced?
-Honestly? mod_autoindex is the most stupid peace of software I've ever seen from a professional software-foundation.
+Honestly? mod_autoindex is the most stupid piece of software I've ever seen from a professional software-foundation.  
+This complaint is not that mod_autoindex exists but that seemingly since long time it never has been improved.  
 
-Here is why:
+Here the explanation why mod_autoindex is not sufficient for me:  
 Having these files:
 
 `example1.com`
@@ -67,9 +68,9 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
 5. Search for the line starting with `DirectoryIndex` and add the follwing line to the end:  
   `/moddir_autoindex/cgi-bin/index.php`  
   The whole line could look like this then:  
-  `DirectoryIndex index.php index.html index.htm /___CGI___/moddir_autoindex/cgi-bin/php/index.php`
-  If you never want to execute any files unless called explicitly then just write:
-  `DirectoryIndex /___CGI___/moddir_autoindex/cgi-bin/php/index.php`
+  `DirectoryIndex index.php index.html index.htm /___CGI___/moddir_autoindex/cgi-bin/php/index.php`  
+  If you never want to execute any files unless called explicitly then just write:  
+  `DirectoryIndex /___CGI___/moddir_autoindex/cgi-bin/php/index.php`  
 6. look if you find a line like this:  
   `Include conf/extra/httpd-autoindex.conf`
   If yes comment it out by adding a hash (#) in the beginning.
@@ -88,3 +89,8 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
 #### Step 2, the Configuration of the new autoindex
 
 More to be written ...
+
+## TODOs
+-----
+* Optional Login to see more options like server-info, server-status and project-info:  
+https://stackoverflow.com/questions/34168295/optionally-pass-remote-user-to-application  
