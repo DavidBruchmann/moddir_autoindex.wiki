@@ -8,8 +8,7 @@ Included is a function to fetch regularly a list mime-types from the server of t
 Still a lot of things are configurable, so the final output can be adjusted to many different needs.
 
 ## Why mod_autoindex has to be replaced?
-Honestly? mod_autoindex is the most stupid piece of software I've ever seen from a professional software-foundation.  
-This complaint is not that mod_autoindex exists but that seemingly since long time it never has been improved.  
+mod_autoindex is a quite under-developed module for a professional software-foundation, even already old it lacks still profound configuration options.  
 
 Here the explanation why mod_autoindex is not sufficient for me:  
 Having these files:
