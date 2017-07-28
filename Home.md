@@ -84,7 +84,7 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
 ```
 8. copy the block and add it the the file httpd.conf (the first file you were working on).  
 9. Now you can restart the web-server and browse to a page where you know there is no index-file like `index.html` or `index.php`.  
-10. If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration.
+10. If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration. If you get errors shown feel free to report them here on [issues](https://github.com/DavidBruchmann/moddir_autoindex/issues).
 #### Step 2, the Configuration of the new autoindex
 
 More to be written ...
@@ -93,3 +93,4 @@ More to be written ...
 -----
 * Optional Login to see more options like server-info, server-status and project-info:  
 https://stackoverflow.com/questions/34168295/optionally-pass-remote-user-to-application  
+* See also at [issues](https://github.com/DavidBruchmann/moddir_autoindex/issues) about planned features. You can upvote or comment on issues to express your desire or need, feedback of this kind lets me proceed with some focus. Pullrequests or new issues are welcome too.
