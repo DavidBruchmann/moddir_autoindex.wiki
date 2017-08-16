@@ -92,7 +92,7 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
             Require all granted
     </Directory>
 ```
-  Surley you've to create then that folder and provide the required icons there. "Required" depends on your own configuration which icons have to be served, more about it later, but for start you just can copy the icons from the folder `/xampp/apache/icons` in that directory.
+  Surley you've to create then that folder and provide the required icons there. "Required" depends on your own configuration which icons have to be served, more about it later, but for start you just can copy the icons from the folder `/xampp/apache/icons` in that directory.  
 9. Now you can restart the web-server and browse to a page where you know there is no index-file like `index.html` or `index.php`.  
 10. If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration. If you get errors shown feel free to report them here on [issues](https://github.com/DavidBruchmann/moddir_autoindex/issues).
 #### Step 2, the Configuration of the new autoindex
