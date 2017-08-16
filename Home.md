@@ -57,41 +57,41 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
 
 #### Step 1, the Apache-Configuration
 * open the apache-configuration file. If you use xampp it is located in `xampp/apache/config/httpd.conf`, if you use the common apache-server in linux it's located in `/etc/apache2/config/httpd.conf` or something like that (might depend on the distribution too).
-* search for `<IfModule alias_module>` (might be in the file itself or in an included file).
-* Add the following line in that block:  
+- search for `<IfModule alias_module>` (might be in the file itself or in an included file).
+- Add the following line in that block:  
   `Alias /moddir_autoindex/Resources/ "/___CGI___/moddir_autoindex/Resources/"`  
   Consider to adjust the second part `"/___CGI___/moddir_autoindex/Resources/"` fitting to the path you've chosen.  
-* Add also the following line in the same block:  
+- Add also the following line in the same block:  
   `ScriptAlias /moddir_autoindex/cgi-bin/ "/___CGI___/moddir_autoindex/cgi-bin/php/"`  
   Consider to adjust the second part `"/___CGI___/moddir_autoindex/cgi-bin/php/"` fitting to the path you've chosen.
-* Search for the line starting with `DirectoryIndex` and add the follwing line to the end:  
+- Search for the line starting with `DirectoryIndex` and add the follwing line to the end:  
   `/moddir_autoindex/cgi-bin/index.php`  
   The whole line could look like this then:  
   `DirectoryIndex index.php index.html index.htm /___CGI___/moddir_autoindex/cgi-bin/php/index.php`  
   If you never want to execute any files unless called explicitly then just write:  
   `DirectoryIndex /___CGI___/moddir_autoindex/cgi-bin/php/index.php`  
-* look if you find a line like this:  
+- look if you find a line like this:  
   `Include conf/extra/httpd-autoindex.conf`
   If yes comment it out by adding a hash (#) in the beginning.
-* Open the file `conf/extra/httpd-autoindex.conf` and search for a block like this (important for recognition is `/icons/`, the path before can vary):  
-```
-    Alias /icons "/xampp/apache/icons"
-    <Directory "/xampp/apache/icons">
-        Options Indexes MultiViews
-	    AllowOverride None
-            Require all granted
-    </Directory>
-```
-* copy the block and add it the the file httpd.conf (the first file you were working on).  
+- Open the file `conf/extra/httpd-autoindex.conf` and search for a block like this (important for recognition is `/icons/`, the path before can vary):  
+  ```
+      Alias /icons "/xampp/apache/icons"
+      <Directory "/xampp/apache/icons">
+          Options Indexes MultiViews
+	      AllowOverride None
+              Require all granted
+      </Directory>
+  ```
+- copy the block and add it the the file httpd.conf (the first file you were working on).  
   If you want to use the same icon-folder for several server-installations you can adjust the block to link to a icon-folder in the common htdocs-directory or in the folder `___CGI___` like this:
-```
-    Alias /icons "/___CGI___/apache/icons"
-    <Directory "/___CGI___/apache/icons">
-        Options Indexes MultiViews
-	    AllowOverride None
-            Require all granted
-    </Directory>
-```
+  ```
+      Alias /icons "/___CGI___/apache/icons"
+      <Directory "/___CGI___/apache/icons">
+          Options Indexes MultiViews
+	      AllowOverride None
+              Require all granted
+      </Directory>
+  ```
   Surley you've to create then that folder and provide the required icons there. "Required" depends on your own configuration which icons have to be served, more about it later, but for start you just can copy the icons from the folder `/xampp/apache/icons` in that directory.  
 * Now you can restart the web-server and browse to a page where you know there is no index-file like `index.html` or `index.php`.  
 * If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration. If you get errors shown feel free to report them here on [issues](https://github.com/DavidBruchmann/moddir_autoindex/issues).
