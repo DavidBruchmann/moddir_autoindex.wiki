@@ -67,9 +67,9 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
 5. Search for the line starting with `DirectoryIndex` and add the follwing line to the end:  
   `/moddir_autoindex/cgi-bin/index.php`  
   The whole line could look like this then:  
-  `DirectoryIndex index.php index.html index.htm /___CGI___/moddir_autoindex/cgi-bin/php/index.php`  
+  `DirectoryIndex index.php index.html index.htm /moddir_autoindex/cgi-bin/php/index.php`  
   If you never want to execute any files unless called explicitly then just write:  
-  `DirectoryIndex /___CGI___/moddir_autoindex/cgi-bin/php/index.php`  
+  `DirectoryIndex /moddir_autoindex/cgi-bin/php/index.php`  
 6. look if you find a line like this:  
   `Include conf/extra/httpd-autoindex.conf`
   If yes comment it out by adding a hash (#) in the beginning.
