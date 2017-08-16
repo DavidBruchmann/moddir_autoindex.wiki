@@ -92,8 +92,23 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
               Require all granted
       </Directory>
   ```  
-9. Now you can restart the web-server and browse to a page where you know there is no index-file like `index.html` or `index.php`.  
-10. If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration. If you get errors shown feel free to report them here on [issues](https://github.com/DavidBruchmann/moddir_autoindex/issues).
+9. Furthermore the directories inside the folder moddir_autoindex need to be accessible:
+
+```
+<Directory "/___CGI___/moddir_autoindex/cgi-bin/php/">
+    AllowOverride All
+    Options None
+    Require all granted
+</Directory>  ```  
+
+<Directory "/___CGI___/moddir_autoindex/Resources/">
+    AllowOverride All
+    Options None
+    Require all granted
+</Directory>
+```  
+10. Now you can restart the web-server and browse to a page where you know there is no index-file like `index.html` or `index.php`.  
+11. If you get an error-page or another kind of unknown page shown, you're on a good way as there are still some more things to adjust. Primary is important now that any error is coming from a cgi-script and not based on the new server-configuration. If you get errors shown feel free to report them here on [issues](https://github.com/DavidBruchmann/moddir_autoindex/issues).
 #### Step 2, the Configuration of the new autoindex
 
 More to be written ...
