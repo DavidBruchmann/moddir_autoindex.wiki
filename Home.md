@@ -83,7 +83,7 @@ The folder `___CGI__/moddir_autoindex/Resources` shall be served without cgi by 
     </Directory>
 ```
 8. copy the block and add it the the file httpd.conf (the first file you were working on).  
-  If you want to use the same icon-folder for several server-installations you can adjust the block to link to a icon-folder in the common htdocs-directory or in the folder ___CGI___ like this:
+  If you want to use the same icon-folder for several server-installations you can adjust the block to link to a icon-folder in the common htdocs-directory or in the folder `___CGI___` like this:
 ```
     Alias /icons "/___CGI___/apache/icons"
     <Directory "/___CGI___/apache/icons">
